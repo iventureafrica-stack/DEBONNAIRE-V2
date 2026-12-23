@@ -1,0 +1,180 @@
+/* DÉBONNAIRE — Isolated Cinematic Boutique Lighting Variables & Motion */
+
+:root {
+  /* Scene & Chamber Color Tokens */
+  --dbn-chamber-bg: #120d0c;
+  --dbn-chamber-recess: #1c1512;
+  --dbn-chamber-trim: rgba(200, 174, 125, 0.24);
+  --dbn-chamber-trim-active: rgba(232, 217, 187, 0.62);
+  --dbn-lamp-color: #f4dfb4;
+  --dbn-lamp-halo: rgba(226, 192, 126, 0.42);
+  --dbn-fill-ambient: rgba(200, 174, 125, 0.14);
+  --dbn-shelf-bg: linear-gradient(180deg, rgba(36, 27, 22, 0.92) 0%, rgba(14, 10, 9, 1) 100%);
+
+  /* Atmosphere Palettes (do not recolour product images) */
+  --dbn-atmo-amber-glow: rgba(196, 140, 62, 0.36);
+  --dbn-atmo-amber-deep: rgba(68, 42, 16, 0.55);
+  --dbn-atmo-amber-accent: #e0b978;
+
+  --dbn-atmo-blue-glow: rgba(54, 104, 168, 0.36);
+  --dbn-atmo-blue-deep: rgba(14, 30, 56, 0.62);
+  --dbn-atmo-blue-accent: #8fb4e2;
+
+  --dbn-atmo-rose-glow: rgba(164, 54, 96, 0.36);
+  --dbn-atmo-rose-deep: rgba(64, 14, 34, 0.62);
+  --dbn-atmo-rose-accent: #df8ea8;
+
+  /* Timing & Brightness Tokens */
+  --dbn-atmo-fade-ms: 780ms;
+  --dbn-spotlight-fade-ms: 540ms;
+  --dbn-thread-duration-ms: 7600ms;
+  --dbn-lamp-idle-opacity: 0.42;
+  --dbn-lamp-active-opacity: 0.96;
+  --dbn-beam-idle-opacity: 0.18;
+  --dbn-beam-active-opacity: 0.62;
+}
+
+/* Soft-focus drifting bokeh lights (compositor-only translate3d + opacity) */
+@keyframes dbnBokehDriftA {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.28;
+  }
+  50% {
+    transform: translate3d(26px, -22px, 0) scale(1.12);
+    opacity: 0.58;
+  }
+}
+
+@keyframes dbnBokehDriftB {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1.06);
+    opacity: 0.22;
+  }
+  50% {
+    transform: translate3d(-24px, 18px, 0) scale(0.94);
+    opacity: 0.48;
+  }
+}
+
+@keyframes dbnBokehDriftC {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(0.95);
+    opacity: 0.2;
+  }
+  50% {
+    transform: translate3d(18px, 24px, 0) scale(1.08);
+    opacity: 0.46;
+  }
+}
+
+@keyframes dbnHazeFloat {
+  0%, 100% {
+    transform: translate3d(-3%, 0, 0) scale(1);
+    opacity: 0.34;
+  }
+  50% {
+    transform: translate3d(3%, -2%, 0) scale(1.05);
+    opacity: 0.52;
+  }
+}
+
+.dbn-bokeh-a {
+  animation: dbnBokehDriftA 11s ease-in-out infinite;
+}
+.dbn-bokeh-b {
+  animation: dbnBokehDriftB 13.5s ease-in-out infinite;
+}
+.dbn-bokeh-c {
+  animation: dbnBokehDriftC 15s ease-in-out infinite;
+}
+.dbn-haze {
+  animation: dbnHazeFloat 18s ease-in-out infinite;
+}
+
+.dbn-atmo-transition {
+  transition:
+    opacity var(--dbn-atmo-fade-ms) cubic-bezier(0.22, 1, 0.36, 1),
+    background-color var(--dbn-atmo-fade-ms) ease,
+    border-color var(--dbn-atmo-fade-ms) ease,
+    color var(--dbn-atmo-fade-ms) ease;
+}
+
+/* Individual Product Display Chamber */
+.dbn-chamber {
+  background-color: var(--dbn-chamber-bg);
+  border: 1px solid var(--dbn-chamber-trim);
+  transition: border-color var(--dbn-spotlight-fade-ms) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dbn-chamber[data-lit='true'],
+.dbn-chamber:hover,
+.dbn-chamber:focus-within {
+  border-color: var(--dbn-chamber-trim-active);
+}
+
+.dbn-chamber-lamp {
+  opacity: var(--dbn-lamp-idle-opacity);
+  transition: opacity var(--dbn-spotlight-fade-ms) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dbn-chamber[data-lit='true'] .dbn-chamber-lamp,
+.dbn-chamber:hover .dbn-chamber-lamp,
+.dbn-chamber:focus-within .dbn-chamber-lamp {
+  opacity: var(--dbn-lamp-active-opacity);
+}
+
+.dbn-chamber-beam {
+  opacity: var(--dbn-beam-idle-opacity);
+  transition: opacity var(--dbn-spotlight-fade-ms) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dbn-chamber[data-lit='true'] .dbn-chamber-beam,
+.dbn-chamber:hover .dbn-chamber-beam,
+.dbn-chamber:focus-within .dbn-chamber-beam {
+  opacity: var(--dbn-beam-active-opacity);
+}
+
+.dbn-chamber-object {
+  transform: translate3d(0, 0, 0);
+  transition: transform var(--dbn-spotlight-fade-ms) cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.dbn-chamber[data-lit='true'] .dbn-chamber-object,
+.dbn-chamber:hover .dbn-chamber-object,
+.dbn-chamber:focus-within .dbn-chamber-object {
+  transform: translate3d(0, -3px, 0);
+}
+
+/* Gallery focus dimming — keep non-active displays subtly restrained when one is lit */
+.dbn-gallery-grid:has(.dbn-chamber:hover) .dbn-chamber:not(:hover) .dbn-chamber-lamp,
+.dbn-gallery-grid:has(.dbn-chamber:focus-within) .dbn-chamber:not(:focus-within) .dbn-chamber-lamp {
+  opacity: 0.24;
+}
+
+.dbn-gallery-grid:has(.dbn-chamber:hover) .dbn-chamber:not(:hover) .dbn-chamber-beam,
+.dbn-gallery-grid:has(.dbn-chamber:focus-within) .dbn-chamber:not(:focus-within) .dbn-chamber-beam {
+  opacity: 0.1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dbn-bokeh-a,
+  .dbn-bokeh-b,
+  .dbn-bokeh-c,
+  .dbn-haze {
+    animation: none !important;
+    transform: none !important;
+  }
+  .dbn-atmo-transition,
+  .dbn-chamber,
+  .dbn-chamber-lamp,
+  .dbn-chamber-beam,
+  .dbn-chamber-object {
+    transition-duration: 1ms !important;
+  }
+  .dbn-chamber[data-lit='true'] .dbn-chamber-object,
+  .dbn-chamber:hover .dbn-chamber-object,
+  .dbn-chamber:focus-within .dbn-chamber-object {
+    transform: none !important;
+  }
+}

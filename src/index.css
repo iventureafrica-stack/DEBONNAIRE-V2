@@ -1,0 +1,400 @@
+@import "tailwindcss";
+@import "./styles/boutique-lighting.css";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --color-burgundy-950: #2b0916;
+  --color-burgundy-900: #3d0d1f;
+  --color-burgundy-800: #4d1128;
+  --color-burgundy-700: #631834;
+  --color-ivory-50: #fbf9f5;
+  --color-ivory-100: #f6f2ea;
+  --color-ivory-200: #efe9de;
+  --color-ivory-300: #e2d9c9;
+  --color-ink-900: #231117;
+  --color-ink-700: #4f4143;
+  --color-ink-500: #756764;
+  --color-gold-500: #c8ae7d;
+  --color-gold-400: #dac59b;
+  --color-gold-300: #e8d9bb;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: #fbf9f5;
+    color: #231117;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    overflow-x: hidden;
+    background-color: #fbf9f5;
+    color: #231117;
+  }
+
+  ::selection {
+    background-color: rgba(77, 17, 40, 0.16);
+    color: #231117;
+  }
+}
+
+/* Slow cinematic movements for hero & brand film modal */
+@keyframes kenBurnsSlowIn {
+  0% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.06) translate3d(-0.8%, -0.5%, 0);
+  }
+}
+
+@keyframes kenBurnsSlowOut {
+  0% {
+    transform: scale(1.06) translate3d(0.6%, -0.4%, 0);
+  }
+  100% {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes kenBurnsDriftRight {
+  0% {
+    transform: scale(1.03) translate3d(-1%, 0, 0);
+  }
+  100% {
+    transform: scale(1.07) translate3d(1%, -0.6%, 0);
+  }
+}
+
+@keyframes softFloatCard {
+  0%, 100% {
+    transform: perspective(1200px) rotateY(-8deg) rotateX(3deg) translateY(0px);
+  }
+  50% {
+    transform: perspective(1200px) rotateY(-3deg) rotateX(1deg) translateY(-8px);
+  }
+}
+
+@keyframes captionFadeUp {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.animate-ken-in {
+  animation: kenBurnsSlowIn 11s ease-out forwards;
+}
+
+.animate-ken-out {
+  animation: kenBurnsSlowOut 11s ease-out forwards;
+}
+
+.animate-ken-drift {
+  animation: kenBurnsDriftRight 11s ease-out forwards;
+}
+
+.animate-float-card {
+  animation: softFloatCard 8s ease-in-out infinite;
+}
+
+.animate-caption {
+  animation: captionFadeUp 650ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.arch-frame {
+  border-top-left-radius: 9999px;
+  border-top-right-radius: 9999px;
+  border-bottom-left-radius: 6px;
+  border-bottom-right-radius: 6px;
+}
+
+.hero-progress-fill {
+  transition: transform 150ms linear;
+  transform-origin: left center;
+}
+
+@keyframes logoMarqueeScroll {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.logo-marquee-track {
+  animation: logoMarqueeScroll 58s linear infinite;
+  will-change: transform;
+}
+
+.logo-marquee-paused {
+  animation-play-state: paused;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes flaskReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes flaskFloatA {
+  0%, 100% {
+    transform: translate3d(0, 0px, 0);
+  }
+  50% {
+    transform: translate3d(0, -9px, 0);
+  }
+}
+
+@keyframes flaskFloatB {
+  0%, 100% {
+    transform: translate3d(0, 4px, 0);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0);
+  }
+}
+
+@keyframes flaskProgress {
+  0% {
+    transform: scaleX(0);
+  }
+  100% {
+    transform: scaleX(1);
+  }
+}
+
+.animate-flask-reveal {
+  animation: flaskReveal 760ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-flask-float-a {
+  animation: flaskFloatA 6.8s ease-in-out infinite;
+}
+
+.animate-flask-float-b {
+  animation: flaskFloatB 7.6s ease-in-out infinite;
+}
+
+.animate-flask-progress {
+  transform-origin: left center;
+  animation: flaskProgress 10s linear forwards;
+}
+
+.animate-flask-progress-paused {
+  animation-play-state: paused;
+}
+
+/* Silky pleated curtain reveal & luminous drape atmosphere for the opening banner */
+@keyframes silkCurtainPartLeft {
+  0% {
+    transform: translate3d(0%, 0, 0) scaleX(1.06);
+  }
+  18% {
+    transform: translate3d(-4%, 0, 0) scaleX(1.04);
+  }
+  100% {
+    transform: translate3d(-89%, 0, 0) scaleX(1);
+  }
+}
+
+@keyframes silkCurtainPartRight {
+  0% {
+    transform: translate3d(0%, 0, 0) scaleX(1.06);
+  }
+  18% {
+    transform: translate3d(4%, 0, 0) scaleX(1.04);
+  }
+  100% {
+    transform: translate3d(89%, 0, 0) scaleX(1);
+  }
+}
+
+@keyframes silkCurtainSwayLeft {
+  0%, 100% {
+    filter: brightness(1);
+    background-position: 0% 0%;
+  }
+  50% {
+    filter: brightness(1.07);
+    background-position: 4% 0%;
+  }
+}
+
+@keyframes silkCurtainSwayRight {
+  0%, 100% {
+    filter: brightness(1);
+    background-position: 100% 0%;
+  }
+  50% {
+    filter: brightness(1.07);
+    background-position: 96% 0%;
+  }
+}
+
+@keyframes silkBannerDrift {
+  0% {
+    transform: scale(1.045) translate3d(0, 0, 0);
+  }
+  100% {
+    transform: scale(1.0) translate3d(0, 0, 0);
+  }
+}
+
+@keyframes silkSheenGlide {
+  0% {
+    opacity: 0;
+    transform: translate3d(-35%, 0, 0) skewX(-14deg);
+  }
+  28% {
+    opacity: 0.34;
+  }
+  65% {
+    opacity: 0.14;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(135%, 0, 0) skewX(-14deg);
+  }
+}
+
+@keyframes silkCenterSeamGlow {
+  0% {
+    opacity: 0.9;
+    transform: scaleX(1);
+  }
+  35% {
+    opacity: 0.45;
+    transform: scaleX(1.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(2.4);
+  }
+}
+
+.silk-curtain-panel {
+  position: absolute;
+  top: -2%;
+  bottom: -2%;
+  width: 54%;
+  pointer-events: none;
+  will-change: transform, filter;
+  background-size: 100% 100%, 112% 100%;
+  background-image:
+    /* Top-to-bottom warm overhead valance falloff */
+    linear-gradient(180deg, rgba(6, 17, 19, 0.72) 0%, rgba(16, 62, 67, 0.08) 26%, rgba(232, 217, 187, 0.08) 54%, rgba(5, 14, 16, 0.72) 100%),
+    /* Deep pleated silk folds with champagne-gold specular ridges */
+    repeating-linear-gradient(
+      90deg,
+      #061417 0px,
+      #0b2b30 14px,
+      #1a545b 26px,
+      #2b6e74 34px,
+      rgba(226, 206, 168, 0.34) 39px,
+      #15464c 47px,
+      #081d21 62px,
+      #0d3136 78px,
+      #216066 92px,
+      #07171a 108px
+    );
+}
+
+.silk-curtain-left {
+  left: 0;
+  transform-origin: left center;
+  box-shadow:
+    inset -18px 0 38px rgba(4, 12, 14, 0.85),
+    inset -2px 0 0 rgba(232, 217, 187, 0.28),
+    24px 0 58px rgba(0, 0, 0, 0.58);
+  animation:
+    silkCurtainPartLeft 2.15s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    silkCurtainSwayLeft 9s ease-in-out 2.15s infinite;
+}
+
+.silk-curtain-right {
+  right: 0;
+  transform-origin: right center;
+  box-shadow:
+    inset 18px 0 38px rgba(4, 12, 14, 0.85),
+    inset 2px 0 0 rgba(232, 217, 187, 0.28),
+    -24px 0 58px rgba(0, 0, 0, 0.58);
+  animation:
+    silkCurtainPartRight 2.15s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+    silkCurtainSwayRight 9s ease-in-out 2.15s infinite;
+}
+
+.animate-silk-drift {
+  animation: silkBannerDrift 9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.animate-silk-sheen {
+  animation: silkSheenGlide 3.4s cubic-bezier(0.22, 1, 0.36, 1) 0.45s forwards;
+}
+
+.animate-silk-seam {
+  animation: silkCenterSeamGlow 1.8s ease-out forwards;
+}
+
+.animate-silk-copy {
+  animation: captionFadeUp 900ms cubic-bezier(0.16, 1, 0.3, 1) 0.95s both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-ken-in,
+  .animate-ken-out,
+  .animate-ken-drift,
+  .animate-float-card,
+  .animate-flask-float-a,
+  .animate-flask-float-b,
+  .animate-flask-progress,
+  .animate-silk-drift,
+  .animate-silk-sheen,
+  .animate-silk-seam,
+  .logo-marquee-track {
+    animation: none !important;
+    transform: none !important;
+  }
+  .animate-silk-sheen,
+  .animate-silk-seam {
+    opacity: 0 !important;
+  }
+  .silk-curtain-left {
+    animation: none !important;
+    transform: translate3d(-89%, 0, 0) !important;
+  }
+  .silk-curtain-right {
+    animation: none !important;
+    transform: translate3d(89%, 0, 0) !important;
+  }
+  .animate-caption,
+  .animate-silk-copy,
+  .animate-flask-reveal {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
