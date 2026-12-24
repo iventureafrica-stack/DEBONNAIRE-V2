@@ -1,10 +1,12 @@
 import { FormEvent, useEffect, useState } from 'react';
 import { Check, X } from 'lucide-react';
+import { generateReference, saveEnquiry, type StoredEnquiry } from '../lib/commerceStore';
 
 interface ConciergeDrawerProps {
   open: boolean;
   initialSubject: string;
   initialMessage?: string;
+  onEnquirySaved?: (enquiry: StoredEnquiry) => void;
   onClose: () => void;
 }
 
@@ -12,6 +14,7 @@ export function ConciergeDrawer({
   open,
   initialSubject,
   initialMessage = '',
+  onEnquirySaved,
   onClose,
 }: ConciergeDrawerProps) {
   const [name, setName] = useState('');
@@ -42,7 +45,23 @@ export function ConciergeDrawer({
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    const refNumber = `DBN-${Math.floor(1000 + Math.random() * 9000)}`;
+    const refNumber = generateReference('ENQ');
+    const enq: StoredEnquiry = {
+      reference: refNumber,
+      type: subject.toLowerCase().includes('privé') || subject.toLowerCase().includes('membership')
+        ? 'Membership'
+        : 'Concierge',
+      subject: subject || 'Private Client Consultation',
+      fullName: name.trim() || 'Guest',
+      email: email.trim(),
+      phone: '',
+      message: message.trim(),
+      location: city,
+      createdAt: new Date().toISOString(),
+      status: 'Received Locally',
+    };
+    saveEnquiry(enq);
+    onEnquirySaved?.(enq);
     setSubmittedRef(refNumber);
   };
 

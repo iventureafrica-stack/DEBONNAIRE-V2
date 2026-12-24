@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Sparkles } from 'lucide-react';
 
 interface AssetImageProps {
@@ -7,6 +7,8 @@ interface AssetImageProps {
   className?: string;
   objectPosition?: string;
   loading?: 'eager' | 'lazy';
+  decoding?: 'async' | 'sync' | 'auto';
+  fetchPriority?: 'high' | 'low' | 'auto';
   fit?: 'cover' | 'contain';
 }
 
@@ -16,9 +18,15 @@ export function AssetImage({
   className = '',
   objectPosition = 'center center',
   loading = 'eager',
+  decoding = 'async',
+  fetchPriority = 'auto',
   fit = 'cover',
 }: AssetImageProps) {
   const [hasError, setHasError] = useState(false);
+
+  useEffect(() => {
+    setHasError(false);
+  }, [src]);
 
   if (hasError) {
     return (
@@ -40,6 +48,8 @@ export function AssetImage({
       src={src}
       alt={alt}
       loading={loading}
+      decoding={decoding}
+      fetchPriority={fetchPriority}
       referrerPolicy="no-referrer"
       onError={() => setHasError(true)}
       className={`${fit === 'contain' ? 'object-contain' : 'object-cover'} ${className}`}

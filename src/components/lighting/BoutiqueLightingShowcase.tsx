@@ -6,6 +6,7 @@ import {
   Check,
   Gift,
   Heart,
+  Search,
   ShoppingBag,
   Trash2,
   X,
@@ -26,7 +27,6 @@ import {
 } from '../../lib/giftReminders';
 import { AssetImage } from '../AssetImage';
 import { FragranceAtmosphere } from './FragranceAtmosphere';
-import { GoldenThread } from './GoldenThread';
 import { IlluminatedProductDisplay } from './IlluminatedProductDisplay';
 
 interface BoutiqueLightingShowcaseProps {
@@ -40,7 +40,14 @@ interface BoutiqueLightingShowcaseProps {
   onEnquire: (subject: string, message?: string) => void;
 }
 
-type GalleryFilter = 'All' | 'Fragrance' | 'Footwear' | 'Travel';
+type GalleryFilter =
+  | 'All'
+  | 'Apparel'
+  | 'Fragrance'
+  | 'Footwear'
+  | 'Travel'
+  | 'Leather'
+  | 'African Apparel';
 type StudioTab = 'curate' | 'birthdays';
 type BoxFinish = SavedGiftSet['boxFinish'];
 
@@ -71,6 +78,8 @@ export function BoutiqueLightingShowcase({
 }: BoutiqueLightingShowcaseProps) {
   const [studioTab, setStudioTab] = useState<StudioTab>('curate');
   const [filter, setFilter] = useState<GalleryFilter>('All');
+  const [productQuery, setProductQuery] = useState('');
+  const [visibleCount, setVisibleCount] = useState(9);
 
   // Persisted loved ones' birthdays
   const [birthdays, setBirthdays] = useState<LovedOneBirthday[]>(() => {
@@ -199,18 +208,35 @@ export function BoutiqueLightingShowcase({
   );
 
   const displayPool = useMemo(() => {
-    const core = products.filter((p) =>
-      ['Fragrance', 'Footwear', 'Travel'].includes(p.department)
+    const combined = [...products, ...extraFragrances, ...allProducts].filter(
+      (p) => p.department !== 'Residences'
     );
-    const seen = new Set(core.map((p) => p.id));
-    const extras = extraFragrances.filter((p) => !seen.has(p.id));
-    return [...extras, ...core];
-  }, [products, extraFragrances]);
+    const seen = new Set<string>();
+    const unique: StoreProduct[] = [];
+    for (const item of combined) {
+      if (seen.has(item.id)) continue;
+      seen.add(item.id);
+      unique.push(item);
+    }
+    return unique;
+  }, [products, extraFragrances, allProducts]);
 
-  const visibleDisplays = useMemo(() => {
-    if (filter === 'All') return displayPool.slice(0, 8);
-    return displayPool.filter((p) => p.department === filter).slice(0, 8);
-  }, [displayPool, filter]);
+  const filteredDisplays = useMemo(() => {
+    const q = productQuery.trim().toLowerCase();
+    return displayPool.filter((p) => {
+      if (filter !== 'All' && p.department !== filter) return false;
+      if (q) {
+        const hay = `${p.brand} ${p.name} ${p.subtitle} ${p.department}`.toLowerCase();
+        if (!hay.includes(q)) return false;
+      }
+      return true;
+    });
+  }, [displayPool, filter, productQuery]);
+
+  const visibleDisplays = useMemo(
+    () => filteredDisplays.slice(0, visibleCount),
+    [filteredDisplays, visibleCount]
+  );
 
   const selectedProducts = useMemo(
     () =>
@@ -400,8 +426,6 @@ export function BoutiqueLightingShowcase({
         onEnquire={onEnquire}
       />
 
-      {/* B. Illuminated Golden Thread (7.6s progressive SVG path + milestones) */}
-      <GoldenThread durationMs={7600} />
 
       {/* C. Curate a Gift Set & Automated Birthday Reminders */}
       <div
@@ -511,19 +535,55 @@ export function BoutiqueLightingShowcase({
           <div className="grid grid-cols-1 xl:grid-cols-12 gap-7 items-start">
             {/* Left: Illuminated Chambers Picker */}
             <div className="xl:col-span-8">
-              <div
-                role="tablist"
-                aria-label="Filter gift pieces"
-                className="flex flex-wrap items-center justify-between gap-4 mb-6"
-              >
-                <div className="flex flex-wrap items-center gap-2">
-                  {(['All', 'Fragrance', 'Footwear', 'Travel'] as GalleryFilter[]).map((tab) => (
+              <div className="space-y-4 mb-6">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="relative flex-1 max-w-md">
+                    <Search
+                      className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-[#bfb6a4]"
+                      strokeWidth={1.6}
+                    />
+                    <input
+                      type="search"
+                      value={productQuery}
+                      onChange={(e) => {
+                        setProductQuery(e.target.value);
+                        setVisibleCount(9);
+                      }}
+                      placeholder="Search any shirt, shoe, bag, couture, or fragrance..."
+                      aria-label="Search gift products"
+                      className="w-full bg-[#15110e] border border-[#c8ae7d]/30 pl-9 pr-3 py-2 text-[12px] text-[#f5f0e6] placeholder:text-[#8f8578] focus:border-[#c8ae7d] focus:outline-none"
+                    />
+                  </div>
+                  <p className="text-[11px] font-light text-[#bfb6a4] tabular-nums">
+                    {filteredDisplays.length} product{filteredDisplays.length === 1 ? '' : 's'} · {selectedIds.length}/{MAX_SET_ITEMS} chosen
+                  </p>
+                </div>
+
+                <div
+                  role="tablist"
+                  aria-label="Filter gift pieces"
+                  className="flex flex-wrap items-center gap-2"
+                >
+                  {(
+                    [
+                      'All',
+                      'Apparel',
+                      'Fragrance',
+                      'Footwear',
+                      'Travel',
+                      'Leather',
+                      'African Apparel',
+                    ] as GalleryFilter[]
+                  ).map((tab) => (
                     <button
                       key={tab}
                       type="button"
                       role="tab"
                       aria-selected={filter === tab}
-                      onClick={() => setFilter(tab)}
+                      onClick={() => {
+                        setFilter(tab);
+                        setVisibleCount(9);
+                      }}
                       className={`px-3.5 py-1.5 text-[10.5px] font-medium tracking-[0.14em] uppercase border transition-colors cursor-pointer whitespace-nowrap ${
                         filter === tab
                           ? 'bg-[#c8ae7d] border-[#c8ae7d] text-[#120d0c]'
@@ -534,24 +594,41 @@ export function BoutiqueLightingShowcase({
                     </button>
                   ))}
                 </div>
-                <p className="text-[11px] font-light text-[#bfb6a4] tabular-nums">
-                  Select up to {MAX_SET_ITEMS} pieces · {selectedIds.length}/{MAX_SET_ITEMS} chosen
-                </p>
               </div>
 
-              <div className="dbn-gallery-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-                {visibleDisplays.map((product) => (
-                  <IlluminatedProductDisplay
-                    key={product.id}
-                    product={product}
-                    currency={currency}
-                    selected={selectedIds.includes(product.id)}
-                    selectionDisabled={selectedIds.length >= MAX_SET_ITEMS}
-                    onToggleGift={toggleGiftItem}
-                    onSelect={onSelectProduct}
-                  />
-                ))}
-              </div>
+              {visibleDisplays.length === 0 ? (
+                <div className="border border-dashed border-[#c8ae7d]/30 bg-[#120e0c] p-10 text-center">
+                  <p className="text-[13px] font-light text-[#bfb6a4]">
+                    No products match &ldquo;{productQuery}&rdquo; in {filter}. Try another category or clear your search.
+                  </p>
+                </div>
+              ) : (
+                <div className="dbn-gallery-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {visibleDisplays.map((product) => (
+                    <IlluminatedProductDisplay
+                      key={product.id}
+                      product={product}
+                      currency={currency}
+                      selected={selectedIds.includes(product.id)}
+                      selectionDisabled={selectedIds.length >= MAX_SET_ITEMS}
+                      onToggleGift={toggleGiftItem}
+                      onSelect={onSelectProduct}
+                    />
+                  ))}
+                </div>
+              )}
+
+              {filteredDisplays.length > visibleCount && (
+                <div className="mt-6 flex justify-center">
+                  <button
+                    type="button"
+                    onClick={() => setVisibleCount((prev) => prev + 12)}
+                    className="px-6 py-2.5 border border-[#c8ae7d]/45 hover:border-[#c8ae7d] text-[#e8d9bb] text-[11px] font-medium tracking-[0.16em] uppercase transition-colors cursor-pointer"
+                  >
+                    Load More Products ({filteredDisplays.length - visibleCount} remaining)
+                  </button>
+                </div>
+              )}
             </div>
 
             {/* Right: Docked Bespoke Gift Box Composer */}

@@ -71,10 +71,7 @@ export function AfricanApparelSection({
       heroImageFit="cover"
       heroObjectPosition="center 10%"
       carouselSlides={AFRICAN_APPAREL_SLIDES}
-      extraRowKicker="New Studio Editions"
-      extraRowTitle="Draped Atelier Studies"
-      extraRowDescription="Hand-sequined cobalt tulle and ruby-studded crimson botanical lace draped on atelier forms — open either piece to inspect the matching folded textile and macro embroidery studies."
-      products={products}
+      products={products.slice(0, 4)}
       currency={currency}
       wishlistIds={wishlistIds}
       onToggleWishlist={onToggleWishlist}

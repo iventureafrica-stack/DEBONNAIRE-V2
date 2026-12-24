@@ -17,8 +17,16 @@ export function BrandLogoCarousel({ onSelectBrand, onViewAll }: BrandLogoCarouse
     scrollerRef.current.scrollBy({ left: direction * 360, behavior: 'smooth' });
   };
 
-  // Duplicate list once for seamless infinite horizontal loop when auto-scrolling
-  const track = [...BRAND_LOGOS, ...BRAND_LOGOS];
+  // Deduplicate by normalized name, then duplicate once for seamless loop
+  const seen = new Set<string>();
+  const uniqueLogos = BRAND_LOGOS.filter((b) => {
+    if (b.slug === 'debonnaire') return false;
+    const k = b.name.trim().toLowerCase();
+    if (seen.has(k)) return false;
+    seen.add(k);
+    return true;
+  });
+  const track = [...uniqueLogos, ...uniqueLogos];
 
   return (
     <section

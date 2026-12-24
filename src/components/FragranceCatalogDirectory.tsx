@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Heart, Search, ShoppingBag, SlidersHorizontal, X } from 'lucide-react';
 import { formatPrice, type CurrencyCode, type StoreProduct } from '../data/storeData';
 import { IMPORTED_BRANDS } from '../data/importedFragrances';
@@ -10,6 +10,8 @@ interface FragranceCatalogDirectoryProps {
   currency: CurrencyCode;
   wishlistIds: string[];
   activeBrand: string;
+  initialQuery?: string;
+  initialAudience?: 'All' | 'Men' | 'Women' | 'Unisex';
   onActiveBrandChange: (brand: string) => void;
   onToggleWishlist: (id: string) => void;
   onSelectProduct: (product: StoreProduct) => void;
@@ -28,18 +30,28 @@ export function FragranceCatalogDirectory({
   currency,
   wishlistIds,
   activeBrand,
+  initialQuery = '',
+  initialAudience = 'All',
   onActiveBrandChange,
   onToggleWishlist,
   onSelectProduct,
   onAddToBag,
   onEnquire,
 }: FragranceCatalogDirectoryProps) {
-  const [query, setQuery] = useState('');
+  const [query, setQuery] = useState(initialQuery);
   const [availability, setAvailability] = useState<AvailabilityFilter>('all');
-  const [audience, setAudience] = useState<AudFilter>('All');
+  const [audience, setAudience] = useState<AudFilter>(initialAudience);
   const [sort, setSort] = useState<SortMode>('featured');
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const [showFilters, setShowFilters] = useState(false);
+
+  useEffect(() => {
+    setQuery(initialQuery);
+  }, [initialQuery]);
+
+  useEffect(() => {
+    setAudience(initialAudience);
+  }, [initialAudience]);
 
   const brandCounts = useMemo(() => {
     const map: Record<string, number> = {};

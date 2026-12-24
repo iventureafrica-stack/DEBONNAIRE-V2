@@ -14,6 +14,15 @@ import boutiqueLobby from '../assets/images/residence_boutique_lobby_17979419240
 import gardenSuite from '../assets/images/residence_garden_suite_1797941925667.jpg';
 import cityLoft from '../assets/images/residence_city_loft_1797941924144.jpg';
 import diningVeranda from '../assets/images/residence_dining_veranda_1797941925532.jpg';
+import ugandaCountry from '../assets/images/uganda_country_editorial_1798093389080.jpg';
+import kampalaCity from '../assets/images/kampala_city_editorial_1798093389363.jpg';
+import kenyaCountry from '../assets/images/kenya_country_editorial_1798093389608.jpg';
+import nairobiCity from '../assets/images/nairobi_city_editorial_1798093391302.jpg';
+import rwandaCountry from '../assets/images/rwanda_country_editorial_1798093411138.jpg';
+import kigaliCity from '../assets/images/kigali_city_editorial_1798093410752.jpg';
+import southAfricaCountry from '../assets/images/southafrica_country_editorial_1798093412985.jpg';
+import capeTownCity from '../assets/images/capetown_city_editorial_1798093410543.jpg';
+import pretoriaCity from '../assets/images/pretoria_city_editorial_1798093411735.jpg';
 
 const residenceLibrary = '/assets/aistudio/imgi_17_1100xxs_62e186d4.jpg';
 const residenceTeakTerrace = '/assets/aistudio/imgi_19_1100xxs_f4aadfda.jpg';
@@ -42,6 +51,8 @@ export interface ResidenceMarket {
   marketNote: string;
   description: string;
   heroImage: string;
+  countryImage: string;
+  cityImage: string;
   properties: ResidenceProperty[];
 }
 
@@ -56,6 +67,8 @@ export const RESIDENCE_MARKETS: ResidenceMarket[] = [
     description:
       'Branded executive residences, lakeside resorts, hillside serviced apartments, and boutique apartment hotels positioned across Nsambya, Munyonyo, Nakasero, Kitante, Bukoto, Naguru, and Muyenga.',
     heroImage: kampalaHero,
+    countryImage: ugandaCountry,
+    cityImage: kampalaCity,
     properties: [
       {
         id: 'ug-1',
@@ -202,6 +215,8 @@ export const RESIDENCE_MARKETS: ResidenceMarket[] = [
     description:
       'International serviced suites, leafy boutique sanctuaries, and extended-stay apartment hotels anchored across Westlands, Kilimani, Riverside, and the State House district.',
     heroImage: nairobiHero,
+    countryImage: kenyaCountry,
+    cityImage: nairobiCity,
     properties: [
       {
         id: 'ke-1',
@@ -305,6 +320,8 @@ export const RESIDENCE_MARKETS: ResidenceMarket[] = [
     description:
       'Hillside luxury residences, intimate boutique hotels, and calm furnished suites tailored for diplomatic, business, and cultural stays throughout Nyarutarama, Kacyiru, and Gisozi.',
     heroImage: kigaliHero,
+    countryImage: rwandaCountry,
+    cityImage: kigaliCity,
     properties: [
       {
         id: 'rw-1',
@@ -408,6 +425,8 @@ export const RESIDENCE_MARKETS: ResidenceMarket[] = [
     description:
       'Harbor-facing luxury residences, Atlantic Coast aparthotels, and design-forward city hometels spanning De Waterkant, Sea Point, Bantry Bay, V&A Waterfront, and Foreshore.',
     heroImage: capetownHero,
+    countryImage: southAfricaCountry,
+    cityImage: capeTownCity,
     properties: [
       {
         id: 'cpt-1',
@@ -511,6 +530,8 @@ export const RESIDENCE_MARKETS: ResidenceMarket[] = [
     description:
       'Contemporary apartment hotels, short- and long-stay executive suites, and crystal-lagoon resort residences concentrated in Menlyn Maine, Menlyn, and Pretoria East.',
     heroImage: pretoriaHero,
+    countryImage: southAfricaCountry,
+    cityImage: pretoriaCity,
     properties: [
       {
         id: 'pta-1',

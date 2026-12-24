@@ -3,7 +3,7 @@
 
 @theme {
   --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
-  --font-serif: "Cormorant Garamond", Georgia, serif;
+  --font-serif: "Montserrat", ui-sans-serif, system-ui, sans-serif;
   --color-burgundy-950: #2b0916;
   --color-burgundy-900: #3d0d1f;
   --color-burgundy-800: #4d1128;
@@ -235,23 +235,23 @@
 
 @keyframes silkCurtainSwayLeft {
   0%, 100% {
-    filter: brightness(1);
-    background-position: 0% 0%;
+    transform: translate3d(-89%, 0, 0) scaleX(1);
+    opacity: 0.96;
   }
   50% {
-    filter: brightness(1.07);
-    background-position: 4% 0%;
+    transform: translate3d(-87.5%, 0, 0) scaleX(1.01);
+    opacity: 1;
   }
 }
 
 @keyframes silkCurtainSwayRight {
   0%, 100% {
-    filter: brightness(1);
-    background-position: 100% 0%;
+    transform: translate3d(89%, 0, 0) scaleX(1);
+    opacity: 0.96;
   }
   50% {
-    filter: brightness(1.07);
-    background-position: 96% 0%;
+    transform: translate3d(87.5%, 0, 0) scaleX(1.01);
+    opacity: 1;
   }
 }
 
@@ -302,7 +302,7 @@
   bottom: -2%;
   width: 54%;
   pointer-events: none;
-  will-change: transform, filter;
+  will-change: transform, opacity;
   background-size: 100% 100%, 112% 100%;
   background-image:
     /* Top-to-bottom warm overhead valance falloff */
@@ -398,3 +398,9 @@
     transform: none !important;
   }
 }
+
+.content-auto {
+  content-visibility: auto;
+  contain-intrinsic-size: 1px 640px;
+}
+

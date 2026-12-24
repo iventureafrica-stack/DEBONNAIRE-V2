@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { Check, Eye, Gift, Plus } from 'lucide-react';
 import { formatPrice, type CurrencyCode, type StoreProduct } from '../../data/storeData';
 import { AssetImage } from '../AssetImage';
+import { FragranceMonogramPlate } from '../FragranceMonogramPlate';
 
 interface IlluminatedProductDisplayProps {
   product: StoreProduct;
@@ -99,7 +100,9 @@ export function IlluminatedProductDisplay({
 
         {/* Actual Unmodified Product Artwork on Luminous Pedestal */}
         <div className="dbn-chamber-object relative z-10 w-[86%] flex-1 min-h-0 max-h-full bg-[#f7f4ee] border border-[#e8d9bb]/35 shadow-[0_18px_36px_rgba(0,0,0,0.62)] flex items-center justify-center overflow-hidden mb-2.5">
-          {product.imageFit === 'cover' ? (
+          {product.imageFit === 'monogram' || !product.image ? (
+            <FragranceMonogramPlate brand={product.brand} name={product.name} compact />
+          ) : product.imageFit === 'cover' ? (
             <AssetImage
               src={product.image}
               alt={`${product.brand} ${product.name}`}

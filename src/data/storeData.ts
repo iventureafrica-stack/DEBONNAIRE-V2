@@ -1,10 +1,11 @@
 import { ASSETS } from './brandFilmData';
 
-export type CurrencyCode = 'UGX' | 'USD' | 'KES';
+export type CurrencyCode = 'UGX' | 'USD' | 'GBP' | 'KES';
 
 export const CURRENCY_RATES: Record<CurrencyCode, { symbol: string; rate: number; decimals: number }> = {
   UGX: { symbol: 'UGX', rate: 1, decimals: 0 },
   USD: { symbol: 'USD', rate: 1 / 3700, decimals: 0 },
+  GBP: { symbol: 'GBP', rate: 1 / 4700, decimals: 0 },
   KES: { symbol: 'KES', rate: 129 / 3700, decimals: 0 },
 };
 

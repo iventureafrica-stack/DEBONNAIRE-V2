@@ -14,10 +14,17 @@ import { AssetImage } from './AssetImage';
 
 const SLIDE_DURATION_MS = 10000;
 
-export function StoreHero() {
+interface StoreHeroProps {
+  onCtaClick?: (label: string, href: string) => void;
+}
+
+export function StoreHero({ onCtaClick }: StoreHeroProps) {
   const [activeSlide, setActiveSlide] = useState(0);
   const [focusedAssetIdx, setFocusedAssetIdx] = useState(0);
-  const [paused, setPaused] = useState(false);
+  const [paused, setPaused] = useState(() => {
+    if (typeof window === 'undefined' || !window.matchMedia) return false;
+    return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  });
   const [hovered, setHovered] = useState(false);
 
   const slide = SHOWCASE_SLIDES[activeSlide];
@@ -77,16 +84,12 @@ export function StoreHero() {
     >
       {/* Full-Bleed Sculptural Atmospheric Stage */}
       <div className="relative w-full min-h-[72vh] lg:min-h-[78vh] max-h-[840px] flex items-center overflow-hidden">
-        {/* Crossfading Material Backdrops per Chapter */}
-        {SHOWCASE_SLIDES.map((s, idx) => (
-          <div
-            key={s.id}
-            aria-hidden="true"
-            className={`absolute inset-0 transition-opacity duration-900 ease-out ${s.backdropClass} ${
-              idx === activeSlide ? 'opacity-100' : 'opacity-0'
-            }`}
-          />
-        ))}
+        {/* Render only the active backdrop layer for lighter compositing */}
+        <div
+          key={`backdrop-${slide.id}`}
+          aria-hidden="true"
+          className={`absolute inset-0 transition-opacity duration-500 ease-out ${slide.backdropClass}`}
+        />
 
         {/* Full-bleed silky curtain banner for the opening Lounge chapter */}
         {slide.layout === 'curtain-banner' && activeAsset && (
@@ -97,7 +100,10 @@ export function StoreHero() {
           >
             <AssetImage
               src={activeAsset.src}
-              alt=""
+              alt="DÉBONNAIRE lounge editorial"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
               objectPosition={activeAsset.objectPosition || '58% 22%'}
               className="w-full h-full object-cover animate-silk-drift"
             />
@@ -172,12 +178,14 @@ export function StoreHero() {
               <div className="mt-5 flex flex-wrap items-center gap-3">
                 <a
                   href={slide.href}
+                  onClick={() => onCtaClick?.(slide.ctaLabel, slide.href)}
                   className="px-6 py-2.5 bg-[#fbf9f5] hover:bg-[#efe9de] text-[#231117] text-[10.5px] font-medium tracking-[0.16em] uppercase transition-colors shadow-[0_12px_30px_rgba(0,0,0,0.35)] whitespace-nowrap shrink-0"
                 >
                   {slide.ctaLabel}
                 </a>
                 <a
-                  href="#fragrance"
+                  href="#/fragrances"
+                  onClick={() => onCtaClick?.('Fragrance Atelier', '#/fragrances')}
                   className="px-5 py-2.5 border border-[#e8d9bb]/55 bg-[#08171a]/45 hover:bg-[#08171a]/75 backdrop-blur-sm text-[#fbf9f5] text-[10.5px] font-medium tracking-[0.16em] uppercase transition-colors whitespace-nowrap shrink-0"
                 >
                   Fragrance Atelier
@@ -208,6 +216,7 @@ export function StoreHero() {
             <div className="mt-7 flex flex-wrap items-center gap-3">
               <a
                 href={slide.href}
+                onClick={() => onCtaClick?.(slide.ctaLabel, slide.href)}
                 className="px-6 py-3 bg-[#fbf9f5] hover:bg-[#efe9de] text-[#231117] text-[11px] font-medium tracking-[0.14em] uppercase transition-colors whitespace-nowrap shrink-0"
               >
                 {slide.ctaLabel}
